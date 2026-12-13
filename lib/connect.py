@@ -1,9 +1,9 @@
 import gc
+import time
+
 import machine
 import network
 import ntptime
-import time
-
 
 gc.enable()
 
@@ -24,15 +24,15 @@ class Connect:
             if self.wlan.status() < 0 or self.wlan.status() >= 3:
                 break
             max_wait -= 1
-            print('waiting for connection...')
+            print("waiting for connection...")
             time.sleep(1)
 
         if self.wlan.status() != 3:
             machine.reset()
         else:
-            print('connected')
+            print("connected")
             status = self.wlan.ifconfig()
-            print('ip = ' + status[0])
+            print("ip = " + status[0])
             ntptime.settime()
             time.sleep(2)
             rtc = machine.RTC()

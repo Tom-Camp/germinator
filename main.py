@@ -3,14 +3,14 @@ import secrets
 import sys
 import time
 
-from machine import Pin, I2C
+from machine import I2C, Pin
 
 from lib.ahtx0 import AHT20
 from lib.connect import Connect
+from lib.germination import color, phases
 from lib.lighting import Lighting
 from lib.requester import Requester
 from lib.stemma_soil_sensor import StemmaSoilSensor
-from lib.germination import phases, color
 
 wifi = Connect(
     ssid=secrets.SSID,
@@ -20,8 +20,12 @@ wifi = Connect(
 wifi.connect()
 
 lights = Lighting(count=secrets.PIXEL_COUNT, pin=secrets.LIGHT_PIN)
-air_i2c = I2C(secrets.I2C_ID, sda=Pin(secrets.SDA_PIN), scl=Pin(secrets.SCL_PIN), freq=20000)
-soil_i2c = I2C(secrets.I2C_ID, sda=Pin(secrets.SDA_PIN), scl=Pin(secrets.SCL_PIN), freq=20000)
+air_i2c = I2C(
+    secrets.I2C_ID, sda=Pin(secrets.SDA_PIN), scl=Pin(secrets.SCL_PIN), freq=20000
+)
+soil_i2c = I2C(
+    secrets.I2C_ID, sda=Pin(secrets.SDA_PIN), scl=Pin(secrets.SCL_PIN), freq=20000
+)
 phase_key: str = "germination"
 tzo = 4
 requester = Requester()
@@ -44,7 +48,7 @@ def air() -> dict:
             },
             "humidity": {
                 "actual": air_sensor.relative_humidity,
-                "target": phases.get(phase_key, {}).get("humidity")
+                "target": phases.get(phase_key, {}).get("humidity"),
             },
         }
     except ValueError as er:
@@ -105,11 +109,12 @@ while True:
         phase_key = current_phase if current_phase != phase_key else phase_key
         phase_key = current_phase if current_phase != phase_key else phase_key
     except KeyboardInterrupt:
-        print('Interrupted')
+        print("Interrupted")
         lights.turn_off()
         try:
             sys.exit(0)
-        except Exception as exc:
-            raise f"System exit exception: {exc}"
+        except SystemExit as exc:
+            print("Exiting with code %s", exc.code)
+            raise
     gc.collect()
     time.sleep(3600)

@@ -1,12 +1,13 @@
-import json
-import requests
-import secrets
 import gc
+import json
+import secrets
+
+import requests
 
 gc.enable()
 
-class Requester:
 
+class Requester:
     def __init__(self):
         self.base_url = secrets.API_URL
         self.headers: dict = {
@@ -32,7 +33,8 @@ class Requester:
         response = None
         try:
             response = requests.request(
-                method, url,
+                method,
+                url,
                 headers=self.headers,
                 data=self.data,
                 timeout=10,
@@ -46,14 +48,14 @@ class Requester:
                 "status": 400,
                 "error": "Invalid request",
                 "detail": str(value_error),
-                "type": "ValueError"
+                "type": "ValueError",
             }
         except BaseException as error:
             return_value = {
                 "status": 500,
                 "error": "Unknown error",
                 "detail": str(error),
-                "type": type(error).__name__
+                "type": type(error).__name__,
             }
         finally:
             if response:

@@ -1,6 +1,6 @@
 # 🌱 The Germinator 🦾
 
-The Germinator is a smart plant germination station designed to optimize the growth of seedlings. It 
+The Germinator is a smart plant germination station designed to optimize the growth of seedlings. It
 combines photobiology, temperature control, and temperature, humidity, and soil moisture monitoring.
 
 ## Hardware
