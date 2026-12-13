@@ -10,3 +10,6 @@ wheels/
 .venv
 secrets.py
 CLAUDE.md
+
+# JetBrains IDE
+.idea/

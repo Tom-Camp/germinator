@@ -14,27 +14,25 @@ class Requester:
             "X-API-Key": secrets.API_KEY,
             "X-Device-Id": secrets.DEVICE_ID,
         }
-        self.data: str | None = None
 
-    def headers(self, headers: dict):
+    def update_headers(self, headers: dict):
         self.headers.update(headers)
 
     def post(self, path: str, data: dict) -> dict | None:
         url = f"{self.base_url}/{path}"
-        self.data = json.dumps(data)
-        return self.__make_request(method="POST", url=url)
+        return self.__make_request(method="POST", url=url, data=json.dumps(data))
 
     def get(self, path: str) -> dict | None:
         url = f"{self.base_url}/{path}"
         return self.__make_request(url=url)
 
-    def __make_request(self, url: str, method: str = "GET"):
+    def __make_request(self, url: str, method: str = "GET", data: str | None = None):
         response = None
         try:
             response = requests.request(
                 method, url,
                 headers=self.headers,
-                data=self.data,
+                data=data,
                 timeout=10,
             )
             return_value = {
