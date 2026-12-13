@@ -1,4 +1,3 @@
-
 color: list[tuple] = [
     (0, 70, 255),
     (0, 70, 255),
@@ -12,11 +11,7 @@ color: list[tuple] = [
 ]
 
 phases: dict = {
-    "germination": {
-        "temperature": (21, 24),
-        "humidity": (75, 95),
-        "duration": (6, 20)
-    },
+    "germination": {"temperature": (21, 24), "humidity": (75, 95), "duration": (6, 20)},
     "seedling": {
         "temperature": (18, 24),
         "humidity": (70, 75),

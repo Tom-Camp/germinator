@@ -1,0 +1,55 @@
+# Hooks run with prek (`uv run prek install` once, then automatic on commit).
+# Tools come from the uv dev group, so versions match uv.lock.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+# Vendored third-party drivers: don't lint or reformat them.
+exclude: ^lib/(ahtx0|neopixel|seesaw|stemma_soil_sensor)\.py$
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: no-secrets-py
+        name: refuse to commit secrets.py (copy secrets.py.example instead)
+        language: fail
+        entry: secrets.py holds WiFi and API credentials and must not be committed
+        files: (^|/)secrets\.py$
+
+      - id: ruff-check
+        name: ruff check
+        language: system
+        entry: uv run --frozen ruff check --fix --force-exclude
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        language: system
+        entry: uv run --frozen ruff format --force-exclude
+        types_or: [python, pyi]
+        require_serial: true
+
+      # Compiles each file with MicroPython's own compiler, catching syntax that
+      # CPython accepts but the Pico won't. Writes no .mpy files.
+      - id: mpy-cross
+        name: mpy-cross (MicroPython compile check)
+        language: system
+        entry: bash -c 'for f in "$@"; do uv run --frozen mpy-cross -o /dev/null "$f" || exit 1; done' --
+        types: [python]
+
+      - id: commitizen
+        name: commitizen check
+        language: system
+        entry: uv run --frozen cz check --allow-abort --commit-msg-file
+        stages: [commit-msg]
