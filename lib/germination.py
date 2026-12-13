@@ -33,3 +33,9 @@ phases: dict = {
         "duration": (9, 23),
     },
 }
+
+# Moving-sun shape (see lib/sun.py). Applies to every phase's light window.
+SUN_BASE: float = 0.4  # share of light spread over the whole panel; 0 = band only
+SUN_WIDTH_MIN: float = 3.0  # band sigma in columns at sunrise/sunset
+SUN_WIDTH_MAX: float = 14.0  # band sigma in columns at noon (near full panel)
+SUN_RAMP_MIN: int = 45  # dawn/dusk fade, minutes

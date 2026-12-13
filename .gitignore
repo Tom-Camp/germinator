@@ -9,3 +9,7 @@ wheels/
 # Virtual environments
 .venv
 secrets.py
+CLAUDE.md
+
+# JetBrains IDE
+.idea/

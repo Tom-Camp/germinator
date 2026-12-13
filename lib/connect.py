@@ -33,8 +33,16 @@ class Connect:
             print('connected')
             status = self.wlan.ifconfig()
             print('ip = ' + status[0])
-            ntptime.settime()
-            time.sleep(2)
-            rtc = machine.RTC()
-            print(rtc.datetime())
+            self.sync_time()
             gc.collect()
+
+    def sync_time(self, attempts: int = 3) -> bool:
+        for _ in range(attempts):
+            try:
+                ntptime.settime()
+                print(machine.RTC().datetime())
+                return True
+            except Exception as exc:
+                print('NTP sync failed:', exc)
+                time.sleep(2)
+        return False
